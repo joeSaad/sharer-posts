@@ -36,8 +36,9 @@ async function showPost() {
   storyLink.textContent = post.linkText
   document.querySelector('#source').href = sourceUrl.href
   const shareUrl = new URL('https://twitter.com/intent/tweet')
-  shareUrl.searchParams.set('text', `${post.caption}\n${post.linkText}`)
+  shareUrl.searchParams.set('text', post.shareText)
   document.querySelector('#share').href = shareUrl.href
+  document.querySelector('#shortened').hidden = post.shareText === `${post.caption}\n${post.linkText}`
   status.hidden = true
   postElement.hidden = false
 }
