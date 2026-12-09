@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="referrer" content="no-referrer">
+    <script>
+      const base = document.createElement('base')
+      base.href = location.pathname.endsWith('/') ? '../../' : '../'
+      document.head.append(base)
+    </script>
+    <title>ourHistoria | Post preview</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js?v=3"></script>
+  </head>
+  <body data-post-route>
+    <main class="page">
+      <header class="masthead">
+        <a href="./" class="brand">ourHistoria</a>
+        <a href="share-posts/" class="archive-link">ALL POSTS</a>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">READY TO SHARE</p>
+        <h1>A little history,<br>worth sharing.</h1>
+        <p>Review the post below, then open it in X.</p>
+      </section>
+      <p id="status" role="status">Loading post...</p>
+      <article id="post" class="card" hidden>
+        <img id="image" alt="">
+        <div class="card-body">
+          <p class="eyebrow">TODAY'S STORY</p>
+          <h2 id="name"></h2>
+          <p id="caption" class="caption"></p>
+          <a id="story-link" class="story-link" target="_blank" rel="noopener noreferrer"></a>
+          <button id="share-image" class="share" type="button" disabled>
+            <span class="x-mark" aria-hidden="true">𝕏</span> Share image &amp; text
+          </button>
+          <p id="share-status" class="hint" role="status">Preparing image sharing...</p>
+          <button id="copy-text" class="secondary" type="button">Copy post text</button>
+          <p id="copy-status" class="hint" role="status"></p>
+          <a id="share" class="secondary" target="_blank" rel="noopener noreferrer">Open text in X</a>
+          <p id="shortened" class="hint" hidden>The caption will be shortened in X to fit its post limit.</p>
+          <p class="hint">If X doesn’t include the image, <a id="image-link" target="_blank" rel="noopener noreferrer">open the image</a>, touch and hold it to save it to Photos, and attach it using X’s photo picker.</p>
+          <p class="credit"><a id="source" target="_blank" rel="noopener noreferrer">Image source</a> · CC0</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -11,6 +11,7 @@ body { margin: 0; }
 .page { width: min(100% - 36px, 600px); margin: 0 auto; padding-bottom: 48px; }
 .masthead { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-bottom: 1px solid #dcd5c7; }
 .masthead span, .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #82683d; }
+.archive-link { color: #82683d; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-decoration: none; }
 .brand { color: #24231f; font: bold 24px Georgia, serif; text-decoration: none; }
 .intro { padding: 38px 0 24px; }
 .intro h1 { margin: 10px 0; font: 40px/1.1 Georgia, serif; letter-spacing: -.03em; }
@@ -32,3 +33,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #bd8f42; outline-offs
 .credit { margin: 20px 0 0; }
 .credit a { color: inherit; }
 #status { color: #6a665e; }
+.post-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.post-list a { display: block; padding: 18px 20px; border: 1px solid #e4ded2; border-radius: 12px; background: #fff; color: #24231f; text-decoration: none; }
+.post-list a:hover { border-color: #bd8f42; }
+.post-list strong { display: block; margin-bottom: 6px; font: 20px/1.3 Georgia, serif; }
+.post-list span { display: block; color: #6a665e; font-size: 14px; line-height: 1.5; }

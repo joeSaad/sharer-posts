@@ -53,7 +53,16 @@ async function loadJson(url) {
 }
 
 async function showPost() {
-  const requestedId = new URLSearchParams(location.search).get('post')
+  const pathSegments = location.pathname.split('/').filter(Boolean)
+  const sharePostsIndex = pathSegments.lastIndexOf('share-posts')
+  const isSharePostRoute = sharePostsIndex !== -1 || document.body.hasAttribute('data-post-route')
+  const routeId = isSharePostRoute && pathSegments.length === sharePostsIndex + 2
+    ? pathSegments[sharePostsIndex + 1]
+    : null
+  const requestedId = isSharePostRoute
+    ? routeId
+    : new URLSearchParams(location.search).get('post')
+  if (isSharePostRoute && !requestedId) throw new Error('Invalid post link.')
   const id = requestedId || (await loadJson('latest.json')).id
   if (!id) {
     status.textContent = 'No posts have been published yet.'
