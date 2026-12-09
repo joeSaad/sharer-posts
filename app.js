@@ -1,6 +1,50 @@
+import { canSharePost, loadShareImage, sharePost } from './share.mjs'
+
 const status = document.querySelector('#status')
 const postElement = document.querySelector('#post')
 const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+
+async function prepareImageShare(imageUrl, text) {
+  const button = document.querySelector('#share-image')
+  const shareStatus = document.querySelector('#share-status')
+  if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') {
+    shareStatus.textContent = 'Image sharing is unavailable in this browser. Save the image and attach it in X instead.'
+    return
+  }
+  try {
+    const image = await loadShareImage(imageUrl)
+    if (!canSharePost(navigator, image, text)) {
+      shareStatus.textContent = 'Image sharing is unavailable in this browser. Save the image and attach it in X instead.'
+      return
+    }
+    button.disabled = false
+    shareStatus.textContent = 'Choose X in the share sheet and check that both the image and text appear. If the text is missing, return here and copy it to paste in X.'
+    button.addEventListener('click', async () => {
+      try {
+        await sharePost(navigator, image, text)
+      } catch (error) {
+        shareStatus.textContent = error.name === 'AbortError'
+          ? 'Share canceled.'
+          : `Could not open the share sheet: ${error.message}`
+      }
+    })
+  } catch (error) {
+    shareStatus.textContent = `Could not prepare image sharing: ${error.message} Save the image and attach it in X instead.`
+  }
+}
+
+function prepareCopyText(text) {
+  document.querySelector('#copy-text').addEventListener('click', async () => {
+    const copyStatus = document.querySelector('#copy-status')
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.')
+      await navigator.clipboard.writeText(text)
+      copyStatus.textContent = 'Post text copied. Paste it in X if needed.'
+    } catch (error) {
+      copyStatus.textContent = `Could not copy the post text: ${error.message}`
+    }
+  })
+}
 
 async function loadJson(url) {
   const response = await fetch(url)
@@ -31,6 +75,7 @@ async function showPost() {
   const image = document.querySelector('#image')
   image.src = `images/${id}.jpg`
   image.alt = `Illustrated quote about ${post.name}`
+  document.querySelector('#image-link').href = image.src
   const storyLink = document.querySelector('#story-link')
   storyLink.href = storyUrl.href
   storyLink.textContent = post.linkText
@@ -39,8 +84,10 @@ async function showPost() {
   shareUrl.searchParams.set('text', post.shareText)
   document.querySelector('#share').href = shareUrl.href
   document.querySelector('#shortened').hidden = post.shareText === `${post.caption}\n${post.linkText}`
+  prepareCopyText(post.shareText)
   status.hidden = true
   postElement.hidden = false
+  await prepareImageShare(image.src, post.shareText)
 }
 
 showPost().catch((error) => {

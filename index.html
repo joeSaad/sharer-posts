@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer">
     <title>ourHistoria | Post preview</title>
     <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js?v=2"></script>
   </head>
   <body>
     <main class="page">
@@ -28,11 +28,15 @@
           <h2 id="name"></h2>
           <p id="caption" class="caption"></p>
           <a id="story-link" class="story-link" target="_blank" rel="noopener noreferrer"></a>
-          <a id="share" class="share" target="_blank" rel="noopener noreferrer">
-            <span class="x-mark" aria-hidden="true">𝕏</span> Open in X
-          </a>
+          <button id="share-image" class="share" type="button" disabled>
+            <span class="x-mark" aria-hidden="true">𝕏</span> Share image &amp; text
+          </button>
+          <p id="share-status" class="hint" role="status">Preparing image sharing...</p>
+          <button id="copy-text" class="secondary" type="button">Copy post text</button>
+          <p id="copy-status" class="hint" role="status"></p>
+          <a id="share" class="secondary" target="_blank" rel="noopener noreferrer">Open text in X</a>
           <p id="shortened" class="hint" hidden>The caption will be shortened in X to fit its post limit.</p>
-          <p class="hint">Text and link are prefilled. Attach the image in X if you want to include it.</p>
+          <p class="hint">If X doesn’t include the image, <a id="image-link" target="_blank" rel="noopener noreferrer">open the image</a>, touch and hold it to save it to Photos, and attach it using X’s photo picker.</p>
           <p class="credit"><a id="source" target="_blank" rel="noopener noreferrer">Image source</a> · CC0</p>
         </div>
       </article>

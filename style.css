@@ -22,8 +22,11 @@ body { margin: 0; }
 .card h2 { margin: 8px 0 18px; font: 30px/1.2 Georgia, serif; }
 .caption { white-space: pre-wrap; line-height: 1.6; }
 .story-link { color: #806035; overflow-wrap: anywhere; line-height: 1.5; }
-.share { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding: 15px; border-radius: 10px; background: #171717; color: white; text-decoration: none; font-weight: 700; }
-.share:focus-visible, a:focus-visible { outline: 3px solid #bd8f42; outline-offset: 3px; }
+.share, .secondary { width: 100%; font: inherit; cursor: pointer; }
+.share { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding: 15px; border: 0; border-radius: 10px; background: #171717; color: white; font-weight: 700; }
+.share:disabled { opacity: .5; cursor: not-allowed; }
+.secondary { display: block; margin-top: 10px; padding: 12px; border: 1px solid #dcd5c7; border-radius: 10px; background: white; color: #24231f; text-align: center; text-decoration: none; font-weight: 600; }
+button:focus-visible, a:focus-visible { outline: 3px solid #bd8f42; outline-offset: 3px; }
 .x-mark { font-size: 21px; }
 .hint, .credit { color: #777166; font-size: 13px; line-height: 1.5; }
 .credit { margin: 20px 0 0; }
