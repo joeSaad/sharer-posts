@@ -1,0 +1,31 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #24231f;
+  background: #f5f2ea;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.page { width: min(100% - 36px, 600px); margin: 0 auto; padding-bottom: 48px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-bottom: 1px solid #dcd5c7; }
+.masthead span, .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #82683d; }
+.brand { color: #24231f; font: bold 24px Georgia, serif; text-decoration: none; }
+.intro { padding: 38px 0 24px; }
+.intro h1 { margin: 10px 0; font: 40px/1.1 Georgia, serif; letter-spacing: -.03em; }
+.intro > p:last-child { color: #6a665e; line-height: 1.5; }
+.card { overflow: hidden; background: #fff; border: 1px solid #e4ded2; border-radius: 16px; box-shadow: 0 12px 30px #4d3c1b0d; }
+.card[hidden] { display: none; }
+.card img { display: block; width: 100%; height: auto; }
+.card-body { padding: 24px; }
+.card h2 { margin: 8px 0 18px; font: 30px/1.2 Georgia, serif; }
+.caption { white-space: pre-wrap; line-height: 1.6; }
+.story-link { color: #806035; overflow-wrap: anywhere; line-height: 1.5; }
+.share { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding: 15px; border-radius: 10px; background: #171717; color: white; text-decoration: none; font-weight: 700; }
+.share:focus-visible, a:focus-visible { outline: 3px solid #bd8f42; outline-offset: 3px; }
+.x-mark { font-size: 21px; }
+.hint, .credit { color: #777166; font-size: 13px; line-height: 1.5; }
+.credit { margin: 20px 0 0; }
+.credit a { color: inherit; }
+#status { color: #6a665e; }
