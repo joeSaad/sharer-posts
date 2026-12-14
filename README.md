@@ -10,7 +10,8 @@ avoid unnecessary requests.
 The native share button offers the image and post text to the device's share
 sheet; whether X accepts both depends on the X app. The separate X link
 prefills text but cannot attach the image. If needed, open the image, save it
-to Photos, and use X's photo picker.
+to Photos, and use X's photo picker. Posts published without an image show
+only the text-sharing options.
 
 Only generated post data, CC0 images, and the website's static files belong in
 this repository. Never commit credentials or environment files here.

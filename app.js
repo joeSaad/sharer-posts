@@ -73,8 +73,9 @@ async function showPost() {
   const post = await loadJson(`posts/${id}.json`)
   if (post.id !== id) throw new Error('Post data does not match the link.')
   const storyUrl = new URL(post.storyUrl)
-  const sourceUrl = new URL(post.sourceUrl)
-  if (storyUrl.origin !== 'https://ourhistoria.info' || sourceUrl.origin !== 'https://commons.wikimedia.org') {
+  const hasImage = post.hasImage !== false
+  const sourceUrl = hasImage ? new URL(post.sourceUrl) : null
+  if (storyUrl.origin !== 'https://ourhistoria.info' || (sourceUrl && sourceUrl.origin !== 'https://commons.wikimedia.org')) {
     throw new Error('Post contains an invalid link.')
   }
 
@@ -82,13 +83,21 @@ async function showPost() {
   document.querySelector('#name').textContent = post.name
   document.querySelector('#caption').textContent = post.caption
   const image = document.querySelector('#image')
-  image.src = `images/${id}.jpg`
-  image.alt = `Illustrated quote about ${post.name}`
-  document.querySelector('#image-link').href = image.src
+  if (hasImage) {
+    image.src = `images/${id}.jpg`
+    image.alt = `Illustrated quote about ${post.name}`
+    document.querySelector('#image-link').href = image.src
+    document.querySelector('#source').href = sourceUrl.href
+  } else {
+    image.hidden = true
+    document.querySelector('#share-image').hidden = true
+    document.querySelector('#share-status').hidden = true
+    document.querySelector('#image-hint').hidden = true
+    document.querySelector('#image-credit').hidden = true
+  }
   const storyLink = document.querySelector('#story-link')
   storyLink.href = storyUrl.href
   storyLink.textContent = post.linkText
-  document.querySelector('#source').href = sourceUrl.href
   const shareUrl = new URL('https://twitter.com/intent/tweet')
   shareUrl.searchParams.set('text', post.shareText)
   document.querySelector('#share').href = shareUrl.href
@@ -96,7 +105,7 @@ async function showPost() {
   prepareCopyText(post.shareText)
   status.hidden = true
   postElement.hidden = false
-  await prepareImageShare(image.src, post.shareText)
+  if (hasImage) await prepareImageShare(image.src, post.shareText)
 }
 
 showPost().catch((error) => {

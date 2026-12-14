@@ -19,6 +19,7 @@ body { margin: 0; }
 .card { overflow: hidden; background: #fff; border: 1px solid #e4ded2; border-radius: 16px; box-shadow: 0 12px 30px #4d3c1b0d; }
 .card[hidden] { display: none; }
 .card img { display: block; width: 100%; height: auto; }
+.card img[hidden], .share[hidden] { display: none; }
 .card-body { padding: 24px; }
 .card h2 { margin: 8px 0 18px; font: 30px/1.2 Georgia, serif; }
 .caption { white-space: pre-wrap; line-height: 1.6; }
