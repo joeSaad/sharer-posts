@@ -1,4 +1,122 @@
 [
-  "3b3e2d61-a99f-4436-9362-f70c9d84cfee",
-  "1ce5abfd-b4cd-4ebd-9c92-8f36b4fe4a2e"
+  {
+    "id": "9038303c-cc79-46a9-87a1-83e3f7fd1b03",
+    "name": "Third Crusade",
+    "caption": "📜 ourHistoria \"I have come to reclaim Jerusalem.\" - Richard the Lionheart",
+    "linkText": "🔗 Learn more about Third Crusade at https://ourhistoria.info/?historia=Third%20Crusade",
+    "shareText": "📜 ourHistoria \"I have come to reclaim Jerusalem.\" - Richard the Lionheart\n🔗 Learn more about Third Crusade at https://ourhistoria.info/?historia=Third%20Crusade",
+    "storyUrl": "https://ourhistoria.info/?historia=Third%20Crusade",
+    "hasImage": false,
+    "slug": "third-crusade"
+  },
+  {
+    "id": "0ab93940-e413-4e7a-9d11-2aa2675d02f6",
+    "name": "William the Conqueror",
+    "caption": "📜 ourHistoria \"I have taken England with both hands.\" - William the Conqueror",
+    "linkText": "🔗 Learn more about William the Conqueror at https://ourhistoria.info/?historia=William%20the%20Conqueror",
+    "shareText": "📜 ourHistoria \"I have taken England with both hands.\" - William the Conqueror\n🔗 Learn more about William the Conqueror at https://ourhistoria.info/?historia=William%20the%20Conqueror",
+    "storyUrl": "https://ourhistoria.info/?historia=William%20the%20Conqueror",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_the_Conqueror,_Abbey_of_Jumi%C3%A8ges.jpg",
+    "slug": "william-the-conqueror"
+  },
+  {
+    "id": "28c98a34-57a7-43dc-9ab3-57aac535aaa4",
+    "name": "Council of Constantinople",
+    "caption": "📜 ourHistoria \"The Holy Spirit is the Lord, the giver of life.\" - Council of Constantinople",
+    "linkText": "🔗 Learn more about Council of Constantinople at https://ourhistoria.info/?historia=Council%20of%20Constantinople",
+    "shareText": "📜 ourHistoria \"The Holy Spirit is the Lord, the giver of life.\" - Council of Constantinople\n🔗 Learn more about Council of Constantinople at https://ourhistoria.info/?historia=Council%20of%20Constantinople",
+    "storyUrl": "https://ourhistoria.info/?historia=Council%20of%20Constantinople",
+    "hasImage": false,
+    "slug": "council-of-constantinople"
+  },
+  {
+    "id": "317f4dd9-fa0f-410b-98ad-b2e826d62154",
+    "name": "Rise of Islam",
+    "caption": "📜 ourHistoria The Rise of Islam marks the emergence of a major world religion founded by the Prophet Muhammad in the 7th century CE, characterized by the belief in one God (Allah) and the teachings of the Quran.",
+    "linkText": "🔗 Learn more about Rise of Islam at https://ourhistoria.info/?historia=Rise%20of%20Islam",
+    "shareText": "📜 ourHistoria The Rise of Islam marks the emergence of a major world religion founded by the Prophet Muhammad in the 7th century CE, characterized by the belief in one God (Allah) and the teachings of the Quran.\n🔗 Learn more about Rise of Islam at https://ourhistoria.info/?historia=Rise%20of%20Islam",
+    "storyUrl": "https://ourhistoria.info/?historia=Rise%20of%20Islam",
+    "hasImage": false,
+    "slug": "rise-of-islam"
+  },
+  {
+    "id": "63409dc3-1932-463a-8035-c1d9e7646249",
+    "name": "Clement of Rome",
+    "caption": "📜 ourHistoria \"Let us therefore come to Him with holiness of spirit, lifting up pure and undefiled hands to Him.\" - Clement of Rome",
+    "linkText": "🔗 Learn more about Clement of Rome at https://ourhistoria.info/?historia=Clement%20of%20Rome",
+    "shareText": "📜 ourHistoria \"Let us therefore come to Him with holiness of spirit, lifting up pure and undefiled hands to Him.\" - Clement of Rome\n🔗 Learn more about Clement of Rome at https://ourhistoria.info/?historia=Clement%20of%20Rome",
+    "storyUrl": "https://ourhistoria.info/?historia=Clement%20of%20Rome",
+    "hasImage": false,
+    "slug": "clement-of-rome"
+  },
+  {
+    "id": "4a398676-a9be-408c-ad48-4db2018660b9",
+    "name": "Athanasius of Alexandria",
+    "caption": "📜 ourHistoria \"If the world is against the truth, then I am against the world.\" - Athanasius of Alexandria",
+    "linkText": "🔗 Learn more about Athanasius of Alexandria at https://ourhistoria.info/?historia=Athanasius%20of%20Alexandria",
+    "shareText": "📜 ourHistoria \"If the world is against the truth, then I am against the world.\" - Athanasius of Alexandria\n🔗 Learn more about Athanasius of Alexandria at https://ourhistoria.info/?historia=Athanasius%20of%20Alexandria",
+    "storyUrl": "https://ourhistoria.info/?historia=Athanasius%20of%20Alexandria",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Athanasius_of_Alexandria_on_colonnade_photo.jpg",
+    "slug": "athanasius-of-alexandria"
+  },
+  {
+    "id": "e0aae91b-272c-4ad0-97d2-3528d895d5a9",
+    "name": "Nicolas Herman",
+    "caption": "📜 ourHistoria \"The time of business does not with me differ from the time of prayer, and in the noise and clutter of my kitchen, while several persons are at the same time calling for different things, I possess God in as great tranquility as if I were upon my knees before the Blessed Sacrament.\" - Nicolas Herman (Brother Lawrence)",
+    "linkText": "🔗 Learn more about Nicolas Herman at https://ourhistoria.info/?historia=Nicolas%20Herman",
+    "shareText": "📜 ourHistoria \"The time of business does not with me differ from the time of prayer, and in the noise and clutter of my kitchen, while several persons are at the same time calling for different things, I possess God…\n🔗 Learn more about Nicolas Herman at https://ourhistoria.info/?historia=Nicolas%20Herman",
+    "storyUrl": "https://ourhistoria.info/?historia=Nicolas%20Herman",
+    "hasImage": false,
+    "slug": "nicolas-herman"
+  },
+  {
+    "id": "8666dd18-ffa0-47a9-b348-4c2646a30a2c",
+    "name": "John Calvin",
+    "caption": "📜 ourHistoria \"The Christian life is a life of faith, not of sight.\" - John Calvin",
+    "linkText": "🔗 Learn more about John Calvin at https://ourhistoria.info/?historia=John%20Calvin",
+    "shareText": "📜 ourHistoria \"The Christian life is a life of faith, not of sight.\" - John Calvin\n🔗 Learn more about John Calvin at https://ourhistoria.info/?historia=John%20Calvin",
+    "storyUrl": "https://ourhistoria.info/?historia=John%20Calvin",
+    "hasImage": false,
+    "slug": "john-calvin"
+  },
+  {
+    "id": "1f179c73-45d3-472a-9bcd-0ac9d7acb800",
+    "name": "Erasmus of Rotterdam",
+    "caption": "📜 ourHistoria \"Give light, and the darkness will disappear of itself.\" - Erasmus of Rotterdam",
+    "linkText": "🔗 Learn more about Erasmus of Rotterdam at https://ourhistoria.info/?historia=Erasmus%20of%20Rotterdam",
+    "shareText": "📜 ourHistoria \"Give light, and the darkness will disappear of itself.\" - Erasmus of Rotterdam\n🔗 Learn more about Erasmus of Rotterdam at https://ourhistoria.info/?historia=Erasmus%20of%20Rotterdam",
+    "storyUrl": "https://ourhistoria.info/?historia=Erasmus%20of%20Rotterdam",
+    "hasImage": false,
+    "slug": "erasmus-of-rotterdam"
+  },
+  {
+    "id": "758f7fff-ab25-4513-abf3-9148eac8c6f2",
+    "name": "Apostle Mark",
+    "caption": "📜 ourHistoria \"And they went forth, and preached everywhere, the Lord working with them, and confirming the word with signs following. Amen.\" - Apostle Mark",
+    "linkText": "🔗 Learn more about Apostle Mark at https://ourhistoria.info/?historia=Apostle%20Mark",
+    "shareText": "📜 ourHistoria \"And they went forth, and preached everywhere, the Lord working with them, and confirming the word with signs following. Amen.\" - Apostle Mark\n🔗 Learn more about Apostle Mark at https://ourhistoria.info/?historia=Apostle%20Mark",
+    "storyUrl": "https://ourhistoria.info/?historia=Apostle%20Mark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Mark_the_Evangelist,_holding_a_banderole_(possibly_a_modern_impression)_MET_DP853473.jpg",
+    "slug": "apostle-mark"
+  },
+  {
+    "id": "ffe4003e-8324-4c36-a7d7-8468e2e97361",
+    "name": "Basil of Caesarea",
+    "caption": "📜 ourHistoria \"The bread in your cupboard belongs to the hungry; the coat hanging unused in your closet belongs to the naked; the shoes rotting in your closet belong to the barefoot; the money which you hoard up belongs to the poor.\" - Basil of Caesarea",
+    "linkText": "🔗 Learn more about Basil of Caesarea at https://ourhistoria.info/?historia=Basil%20of%20Caesarea",
+    "shareText": "📜 ourHistoria \"The bread in your cupboard belongs to the hungry; the coat hanging unused in your closet belongs to the naked; the shoes rotting in your closet belong to the barefoot; the money which you hoard up…\n🔗 Learn more about Basil of Caesarea at https://ourhistoria.info/?historia=Basil%20of%20Caesarea",
+    "storyUrl": "https://ourhistoria.info/?historia=Basil%20of%20Caesarea",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roundel_with_Saint_Basil_the_Great_with_a_Donor_MET_cdi32-24-39s1.jpg",
+    "slug": "basil-of-caesarea"
+  },
+  {
+    "id": "1ce5abfd-b4cd-4ebd-9c92-8f36b4fe4a2e",
+    "name": "Edict of Milan",
+    "caption": "📜 ourHistoria \"Let all the gods whom this edict concerns be worshipped in peace and tranquility.\" - Constantine the Great",
+    "linkText": "🔗 Learn more about Edict of Milan at https://ourhistoria.info/?historia=Edict%20of%20Milan",
+    "shareText": "📜 ourHistoria \"Let all the gods whom this edict concerns be worshipped in peace and tranquility.\" - Constantine the Great\n🔗 Learn more about Edict of Milan at https://ourhistoria.info/?historia=Edict%20of%20Milan",
+    "storyUrl": "https://ourhistoria.info/?historia=Edict%20of%20Milan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantine_the_Great_monument.jpg",
+    "slug": "edict-of-milan"
+  }
 ]

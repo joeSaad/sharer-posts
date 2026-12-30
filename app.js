@@ -1,8 +1,8 @@
 import { canSharePost, loadShareImage, sharePost } from './share.mjs'
+import { findPost, loadPosts } from './posts.mjs'
 
 const status = document.querySelector('#status')
 const postElement = document.querySelector('#post')
-const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
 async function prepareImageShare(imageUrl, text) {
   const button = document.querySelector('#share-image')
@@ -46,12 +46,6 @@ function prepareCopyText(text) {
   })
 }
 
-async function loadJson(url) {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`Could not load post (${response.status}).`)
-  return response.json()
-}
-
 async function showPost() {
   const pathSegments = location.pathname.split('/').filter(Boolean)
   const sharePostsIndex = pathSegments.lastIndexOf('share-posts')
@@ -63,15 +57,13 @@ async function showPost() {
     ? routeId
     : new URLSearchParams(location.search).get('post')
   if (isSharePostRoute && !requestedId) throw new Error('Invalid post link.')
-  const id = requestedId || (await loadJson('latest.json')).id
-  if (!id) {
+  const posts = await loadPosts()
+  if (!requestedId && !posts.length) {
     status.textContent = 'No posts have been published yet.'
     return
   }
-  if (!idPattern.test(id)) throw new Error('Invalid post link.')
-
-  const post = await loadJson(`posts/${id}.json`)
-  if (post.id !== id) throw new Error('Post data does not match the link.')
+  const post = requestedId ? findPost(posts, requestedId) : posts[0]
+  if (!post) throw new Error('Post not found.')
   const storyUrl = new URL(post.storyUrl)
   const hasImage = post.hasImage !== false
   const sourceUrl = hasImage ? new URL(post.sourceUrl) : null
@@ -84,7 +76,7 @@ async function showPost() {
   document.querySelector('#caption').textContent = post.caption
   const image = document.querySelector('#image')
   if (hasImage) {
-    image.src = `images/${id}.jpg`
+    image.src = `images/${post.id}.jpg`
     image.alt = `Illustrated quote about ${post.name}`
     document.querySelector('#image-link').href = image.src
     document.querySelector('#source').href = sourceUrl.href

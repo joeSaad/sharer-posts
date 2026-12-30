@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
+import { findPost, loadPosts } from '../posts.mjs'
 
-async function renderPost(post) {
+async function renderPost(post, location = { pathname: '/', search: `?post=${post.id}` }) {
   const source = await readFile(new URL('../app.js', import.meta.url), 'utf8')
   const elements = new Map()
   const document = {
@@ -17,12 +18,13 @@ async function renderPost(post) {
     document,
     URL,
     URLSearchParams,
-    location: { pathname: '/', search: `?post=${post.id}` },
+    location,
     navigator: {},
-    fetch: async () => ({ ok: true, json: async () => post }),
+    findPost,
+    loadPosts: () => loadPosts(async () => ({ ok: true, json: async () => [post] })),
   }
   runInNewContext(
-    source.replace(/^import .* from '\.\/share\.mjs'\n/, '')
+    source.replace(/^import .*\n/gm, '')
       .replace('showPost().catch', 'globalThis.done = showPost().catch'),
     context
   )
@@ -32,6 +34,7 @@ async function renderPost(post) {
 
 const post = {
   id: '1ce5abfd-b4cd-4ebd-9c92-8f36b4fe4a2e',
+  slug: 'example',
   name: 'Example',
   caption: 'Caption',
   linkText: 'Story',
@@ -59,4 +62,22 @@ test('continues to render existing posts with images', async () => {
   assert.equal(elements.get('#image').src, `images/${post.id}.jpg`)
   assert.equal(elements.get('#source').href, 'https://commons.wikimedia.org/wiki/File:Example.jpg')
   assert.match(elements.get('#share-status').textContent, /unavailable/)
+})
+
+test('resolves slugs, old ID routes, and the latest post', async () => {
+  for (const location of [
+    { pathname: '/', search: '?post=example' },
+    { pathname: `/share-posts/${post.id}`, search: '' },
+    { pathname: '/share-posts/example', search: '' },
+    { pathname: '/', search: '' },
+  ]) {
+    const { document, elements } = await renderPost({ ...post, hasImage: false }, location)
+    assert.equal(document.title, 'Example | ourHistoria')
+    assert.equal(elements.get('#post').hidden, false)
+  }
+})
+
+test('reports an unknown post', async () => {
+  const { elements } = await renderPost(post, { pathname: '/', search: '?post=unknown' })
+  assert.match(elements.get('#status').textContent, /Post not found/)
 })
